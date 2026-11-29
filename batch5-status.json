@@ -3,16 +3,16 @@
  "sold": 381,
  "b4Sold": 1320,
  "last24": 0,
- "all24": 23,
+ "all24": 25,
  "release": 1500,
- "perDay": 8.1,
+ "perDay": 8.0,
  "shipDate": "December 1",
- "updated": "2026-11-29T21:38:00Z",
+ "updated": "2026-11-29T23:37:13Z",
  "closedAt": "2026-10-27T13:10:00-07:00",
  "next": {
   "label": "Feb 1 batch (PO 9A, 1,200)",
-  "sold": 139,
-  "last24": 23,
+  "sold": 143,
+  "last24": 25,
   "release": 1200,
   "shipDate": "2027-02-01"
  }
