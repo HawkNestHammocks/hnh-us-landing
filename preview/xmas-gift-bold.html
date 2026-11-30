@@ -1056,7 +1056,6 @@ function J(u,f){fetch(H+u+'?t='+Date.now(),{credentials:'omit',cache:'no-store'}
 function ok(d,ms){return d&&Date.now()-Date.parse(d.updated)<ms}
 function draw(){var p=[];
 if(ok(V,12e4)&&V.n>=VM)p.push('\uD83D\uDC40 <b>'+Math.floor(V.n)+'</b> viewing now');
-if(ok(F,27e5)&&F.c24>=CM)p.push('\uD83D\uDD25 <b>'+Math.floor(F.c24)+'</b> claimed in 24h');
 if(DBG)p.push('<em>dbg hb:'+hbok+' v:'+(V?Math.floor(V.n)+'@'+Math.round((Date.now()-Date.parse(V.updated))/1e3)+'s':'none')+' f:'+(F?'ok':'none')+'</em>');
 pu.innerHTML=p.join('<i>\u00B7</i>');pu.hidden=!p.length;
 if(lv){var vs=ok(V,12e4)&&V.n>=VM;lv.innerHTML=vs?'<b>'+Math.floor(V.n)+'</b> viewing now':'';lv.hidden=!vs}var vn=document.getElementById('viewers');if(vn){var vs2=ok(V,12e4)&&V.n>=VM,bb=vn.querySelector('[data-vn]');if(bb)bb.textContent=vs2?Math.floor(V.n).toLocaleString('en-US'):'';vn.hidden=!vs2}}
