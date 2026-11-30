@@ -153,20 +153,22 @@ ul.ben li:before{content:"✓";display:grid;place-items:center;width:22px;height
       <a class="cta" id="yes" href="#">Yes, add it →</a>
       <p class="wsl" data-wsl>While stock lasts.</p>
       <a class="no" id="no" href="#">No thanks, continue to checkout →</a>
-      <p class="fine">Prices in CAD, before shipping and tax. Your 6 free products are already in your bundle.</p>
+      <p class="fine">Prices in CAD, before shipping and tax. Your 8 free products are already in your bundle.</p>
     </div>
   </div>
 </main>
 <script>
 (()=>{
-const VARIANTS=[53237762261289,53198306312489,53198306345257,46948621254953,46948623810857,47874384953641];
-const UNIT=199, MAXQ=5;
+const OFFER={id:'ca-8free',nFree:8,unit:199,
+  variants:[53237762261289,53198306312489,53198306345257,46948621254953,46948623810857,47874384953641],
+  extras:[{id:50657455636777,qty:2},{id:51882609606953,qty:1}]};
+const VARIANTS=OFFER.variants, UNIT=OFFER.unit, MAXQ=5;
 const UQ_VAR=67877413486889, UQ_PRICE=191.99, UQ_WAS=274.99; /* Canada-only discounted add-on (HN-500-CA): C$191.99, compare-at C$274.99 */
 const UQ_JS='https://hawknesthammocks.ca/products/thermonest%E2%84%A2-cold-weather-underquilt-add-on-canada.js?country=CA';
 const inc=new URLSearchParams(location.search);
 let q=parseInt(inc.get('q'),10); if(!(q>=1)) q=1; q=Math.min(MAXQ,q);
-function pass(){let s='';['utm_source','utm_medium','utm_campaign','utm_content','utm_term','fbclid','gclid','ttclid','ref'].forEach(k=>{const v=inc.get(k);if(v)s+='&'+k+'='+encodeURIComponent(v)});return s}
-function items(){return VARIANTS.map(v=>v+':'+q).join(',')}
+function pass(){let s='&attributes[offer_variant]='+encodeURIComponent(OFFER.id);['utm_source','utm_medium','utm_campaign','utm_content','utm_term','fbclid','gclid','ttclid','ref'].forEach(k=>{const v=inc.get(k);if(v)s+='&'+k+'='+encodeURIComponent(v)}); if(!inc.get('utm_content')) s+='&utm_content='+encodeURIComponent(OFFER.id); return s}
+function items(){const a=VARIANTS.map(v=>v+':'+q); OFFER.extras.forEach(e=>a.push(e.id+':'+(e.qty*q))); return a.join(',')}
 const noURL='https://hawknesthammocks.ca/cart/'+items()+'?country=CA'+pass();
 const yesURL='https://hawknesthammocks.ca/cart/'+items()+','+UQ_VAR+':1?country=CA'+pass();
 const $=s=>document.querySelectorAll(s), money=n=>'$'+(n%1?n.toFixed(2):n);
