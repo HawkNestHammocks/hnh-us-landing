@@ -75,18 +75,6 @@ src="https://www.facebook.com/tr?id=654633620066866&ev=PageView&noscript=1"
 
 .sticky .cta{min-height:48px!important;height:48px}
 
-@media (max-width: 400px){
-  .hero{padding:10px 0 12px}
-  .hero-top{margin-bottom:8px}
-  .h1{font-size:40px;margin:6px 0 2px}
-  .sub{font-size:14.5px;line-height:1.35}
-  .stage-hero{height:176px;margin:6px -16px 0;--chipsH:40px}
-  .chips{gap:4px 6px}
-  .chips .chip{padding:4px 8px;font-size:11px}
-  .price-card{margin-top:8px;padding:12px 14px;border-radius:20px}
-  .price-row .now, .now{font-size:clamp(42px,14vw,58px)}
-  a.cta, .cta{min-height:48px;padding:0 10px}
-}
 
 </style>
 <style>
@@ -598,6 +586,23 @@ footer{padding:30px 0 120px;text-align:center;font-size:12px;color:var(--muted);
 
 .sticky .cta{min-height:48px!important;height:48px}
 </style>
+
+<style id="ca-fold-fix">
+/* Last-wins mobile first-screen: keep price + 8 FREE + CTA in 360x800 */
+@media (max-width: 400px){
+  #hero{padding:10px 0 12px}
+  #hero .hero-top{margin-bottom:8px}
+  #hero .h1{font-size:40px;margin:6px 0 2px}
+  #hero .sub{font-size:14.5px;line-height:1.35}
+  #hero .stage-hero{height:176px;margin:6px -16px 0;margin-bottom:var(--chipsH,40px);--chipsH:40px}
+  #hero .chips{gap:4px 6px}
+  #hero .chips .chip{padding:4px 8px;font-size:11px}
+  #hero .price-card{margin-top:8px;padding:12px 14px;border-radius:20px}
+  #hero .now{font-size:clamp(42px,14vw,58px)}
+  #hero .cta{min-height:48px;padding:0 10px}
+}
+</style>
+
 </head>
 <body>
 
