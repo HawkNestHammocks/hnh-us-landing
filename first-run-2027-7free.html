@@ -895,7 +895,7 @@ function addonURL(n){
   return u;
 }
 function qrender(){
-  const url=uqOK?addonURL(q):cartURL(q); document.querySelectorAll('[data-checkout]').forEach(a=>a.href=url);
+  const url=cartURL(q); /* underquilt is a post-purchase offer now; no pre-checkout add-on step */ document.querySelectorAll('[data-checkout]').forEach(a=>a.href=url);
   document.querySelectorAll('[data-qn]').forEach(e=>e.textContent=q);
   document.querySelectorAll('[data-qnote]').forEach(e=>e.textContent=(q*7)+' free products included');
   document.querySelectorAll('[data-q="-1"]').forEach(e=>e.disabled=q<=1);
@@ -908,11 +908,6 @@ try{if(XMAS())fetch('https://hawknesthammocks.ca/variants/'+CARD+'.js',{credenti
 document.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>{q=Math.min(MAXQ,Math.max(1,q+ +b.dataset.q));qrender()});
 qrender();
 document.querySelectorAll('[data-checkout]').forEach(a=>a.addEventListener('click',()=>{try{if(typeof fbq==='function')fbq('track','AddToCart',{value:UNIT*q,currency:'USD',content_name:'Hawk Nest V.3 First Run of 2027 (max7)',content_type:'product',content_ids:['53200326557993']});}catch(e){}try{if(typeof fbq==='function')fbq('track','InitiateCheckout',{value:UNIT*q,currency:'USD',num_items:q,content_name:'Hawk Nest V.3 First Run of 2027 (max7)',content_type:'product'});}catch(e){}}));
-try{if(!/[?&]uq=off/.test(location.search)){
-  const ac=new AbortController(),t=setTimeout(()=>ac.abort(),2500);
-  fetch(UQ_JS,{signal:ac.signal,credentials:'omit'}).then(r=>r.ok?r.json():null).then(j=>{clearTimeout(t);
-    if(j&&j.available===true&&j.variants&&j.variants.some(v=>v.id===53249433469225&&v.available)){uqOK=true;qrender()}}).catch(()=>{});
-}}catch(e){}
 
 /* no countdown on the 2027 pre-order page */
 const qs=new URLSearchParams(location.search);

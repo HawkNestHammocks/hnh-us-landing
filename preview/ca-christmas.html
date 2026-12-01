@@ -1074,7 +1074,7 @@ function addonURL(n){
 }
 let uqOK=false;
 function qrender(){
-  const url=uqOK?addonURL(q):cartURL(q); document.querySelectorAll('[data-checkout]').forEach(a=>a.href=url);
+  const url=cartURL(q); /* underquilt is a post-purchase offer now; no pre-checkout add-on step */ document.querySelectorAll('[data-checkout]').forEach(a=>a.href=url);
   document.querySelectorAll('[data-qn]').forEach(e=>e.textContent=q);
   document.querySelectorAll('[data-qnote]').forEach(e=>e.textContent=(q*OFFER.nFree)+' free products included');
   document.querySelectorAll('[data-q="-1"]').forEach(e=>e.disabled=q<=1);
@@ -1083,15 +1083,8 @@ function qrender(){
 }
 document.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>{q=Math.min(MAXQ,Math.max(1,q+ +b.dataset.q));qrender()});
 qrender();
-/* ThermoNest add-on step: only when the Canada-only add-on product is available.
-   That listing is stocked only at the Canadian warehouse, so its public product JSON is location-accurate.
-   Fail closed: any error or unavailable = straight to checkout. No unit counts shown. */
-try{if(!/[?&]uq=off/.test(location.search)){
-  const ac=new AbortController(),t=setTimeout(()=>ac.abort(),2500);
-  fetch('https://hawknesthammocks.ca/products/thermonest%E2%84%A2-cold-weather-underquilt-add-on-canada.js?country=CA',{signal:ac.signal,credentials:'omit',cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{clearTimeout(t);
-    const v=j&&j.variants&&j.variants.find(x=>x.id===67877413486889);
-    if(j&&j.available===true&&v&&v.available){uqOK=true;qrender();try{[[addonURL(q),'document'],['https://cc.hawknesthammocks.ca/lp/d/ca-uq/ca-uq-1.webp','image']].forEach(([h,a])=>{const l=document.createElement('link');l.rel='prefetch';l.href=h;l.as=a;document.head.appendChild(l)})}catch(e){}}}).catch(()=>{});
-}}catch(e){}
+/* pixel: InitiateCheckout on every buy button, before the browser leaves for checkout */
+document.querySelectorAll('[data-checkout]').forEach(a=>a.addEventListener('click',()=>{try{if(typeof fbq==='function')fbq('track','InitiateCheckout',{value:UNIT*q,currency:'CAD',num_items:q,content_name:'Hawk Nest V.3 Canada Christmas 8 FREE',content_type:'product',content_ids:['53237762261289']});}catch(e){}}));
 /* ---- time (real deadline; ?now=ISO lets us preview) ---- */
 const qs=new URLSearchParams(location.search);
 const offset=qs.get('now')?(new Date(qs.get('now')).getTime()-Date.now()):0;
