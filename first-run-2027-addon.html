@@ -233,9 +233,11 @@ const UQ_JS='https://hawknesthammocks.ca/products/thermonest%E2%84%A2-cold-weath
 const inc=new URLSearchParams(location.search);
 let q=parseInt(inc.get('q'),10); if(!(q>=1)) q=1; q=Math.min(MAXQ,q);
 function pass(){let s='';['utm_source','utm_medium','utm_campaign','utm_content','utm_term','fbclid','gclid','ttclid','ref'].forEach(k=>{const v=inc.get(k);if(v)s+='&'+k+'='+encodeURIComponent(v)});return s}
-/* "No thanks" and "Yes, add it" go to the First Run checkout. No extra gift line item. */
-const noURL='https://hawknesthammocks.ca/cart/'+VARIANTS.map(v=>v+':'+q).join(',')+'?country=US&'+encodeURIComponent('attributes[offer_variant]')+'='+OV+pass();
-const yesURL='https://hawknesthammocks.ca/cart/'+VARIANTS.map(v=>v+':'+q).join(',')+','+UQ_VAR+':1'+'?country=US&'+encodeURIComponent('attributes[offer_variant]')+'='+OV+pass();
+/* "No thanks" / "Yes, add it" go to First Run checkout. Include the free Christmas card when giftcard=1 (through Dec 10). */
+const GC=inc.get('giftcard')==='1', CARD=67854680129833;
+const cardItem=GC?','+CARD+':1':'', cardAttr=GC?'&'+encodeURIComponent('attributes[Christmas card]')+'=Yes':'';
+const noURL='https://hawknesthammocks.ca/cart/'+VARIANTS.map(v=>v+':'+q).join(',')+cardItem+'?country=US&'+encodeURIComponent('attributes[offer_variant]')+'='+OV+cardAttr+pass();
+const yesURL='https://hawknesthammocks.ca/cart/'+VARIANTS.map(v=>v+':'+q).join(',')+','+UQ_VAR+':1'+cardItem+'?country=US&'+encodeURIComponent('attributes[offer_variant]')+'='+OV+cardAttr+pass();
 const $=s=>document.querySelectorAll(s), money=n=>'$'+n.toFixed(2);
 function render(now,was){
   const bundle=UNIT*q, save=Math.round(was-now);
