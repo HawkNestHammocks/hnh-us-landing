@@ -32,7 +32,6 @@ src="https://www.facebook.com/tr?id=654633620066866&ev=PageView&noscript=1"
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="https://cdn.shopify.com/s/files/1/0815/8498/0265/files/Main_Product_Image_3.png?v=1772739749" fetchpriority="high">
 <link rel="preconnect" href="https://hawknesthammocks.ca" crossorigin>
 <link rel="preconnect" href="https://hawknesthammocks.ca">
 <link rel="preconnect" href="https://connect.facebook.net">
@@ -675,6 +674,50 @@ footer{color:var(--gray)!important;background:transparent!important}
 }
 </style>
 
+<link rel="preload" as="image" href="../first-run-assets/hero-studio-960.webp" imagesrcset="../first-run-assets/hero-studio-480.webp 480w, ../first-run-assets/hero-studio-720.webp 720w, ../first-run-assets/hero-studio-960.webp 960w, ../first-run-assets/hero-studio-1280.webp 1280w, ../first-run-assets/hero-studio-1600.webp 1600w" imagesizes="(min-width: 900px) 560px, 100vw" fetchpriority="high">
+
+<style id="hero-studio">
+/* ===== Studio hero (t738u) ===== */
+.hero.hero2{background:#f8f6f1!important;padding:12px 0 26px!important;overflow:hidden;isolation:isolate}
+.hero2 .aurora,.hero2 .stars-bg,.hero2 .giant,.hero2 .floor,.hero2 .chips{display:none!important}
+.hero2 .hero-top{margin-bottom:10px}
+.hero2 .kicker{margin:0!important}
+.hero2 .h1{font-size:clamp(34px,10.6vw,66px)!important;line-height:1.02!important;margin:10px 0 0!important}
+.hero2 .h1 .line{overflow:visible!important;padding:0!important;margin:0!important}
+.hero2 .h1 .line>span{transform:none!important;animation:none!important}
+.hero2 .h1 .sm{display:block;font-size:.5em;line-height:1.15;margin-top:4px}
+.hphoto{position:relative;margin:22px -20px 0;padding:0}
+.hphoto img{position:relative;z-index:1;display:block;width:100%;height:auto;aspect-ratio:8/5;mix-blend-mode:multiply;filter:none!important;box-shadow:none!important;border-radius:0!important}
+.hback{position:absolute;z-index:0;left:0;right:0;top:-13%;text-align:center;white-space:nowrap;pointer-events:none;user-select:none;
+  font-family:Inter,system-ui,sans-serif;font-weight:900;font-style:normal;font-size:clamp(64px,22vw,190px);line-height:1;letter-spacing:-.05em;color:#efebe3}
+.hphoto .hero-gc{position:absolute!important;z-index:2;right:18px!important;left:auto!important;top:auto!important;bottom:14px!important;width:50px!important;transform:rotate(8deg)!important;animation:none!important;opacity:1!important}
+.hphoto .hero-gc img{mix-blend-mode:normal;aspect-ratio:auto;border-radius:4px!important;box-shadow:0 6px 14px -6px rgba(0,0,0,.35)!important}
+.hphoto .hero-gc .gctag{font-size:9px!important}
+.hero2 .hero-buy{margin-top:6px!important;padding:14px 16px!important;border-radius:14px!important}
+.hero2 .hero-buy .cta{min-height:54px!important}
+.hero2 .sub{margin:14px 0 0!important;font-size:15px!important;line-height:1.5!important}
+.hero2 .hero-more{margin-top:22px}
+.hero2 .hero-more .price-card{margin-top:0!important}
+@media (min-width:900px){
+  .hero.hero2{padding:22px 0 56px!important}
+  .htext{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);column-gap:56px;align-items:center}
+  .htext>*{grid-column:1}
+  .htext>.kicker{justify-self:start}
+  .htext>.hphoto{grid-column:2;grid-row:1 / span 5;margin:0}
+  .hback{top:-10%;font-size:clamp(120px,14vw,210px)}
+  .hero2 .h1{font-size:clamp(48px,5vw,72px)!important}
+  .hero2 .hero-more{max-width:560px;margin:36px auto 0}
+}
+</style>
+<style id="ca-hero-buy">
+.hero2 .hero-buy{background:#fff;border:1px solid #e5e7eb;box-shadow:var(--shadow)}
+.hero2 .hb-price{display:flex;align-items:baseline;gap:10px}
+.hero2 .hb-price b{font:800 34px/1 Inter,system-ui,sans-serif;color:#1a2332;letter-spacing:-.02em}
+.hero2 .hb-price s{color:#6b7280;font-weight:600;font-size:16px}
+.hero2 .hb-line{font-size:13px;font-weight:700;color:#e8601c;margin:6px 0 12px}
+.cta{font-family:Inter,system-ui,sans-serif!important;font-weight:800!important;text-transform:none!important;letter-spacing:0!important}
+.hero2 .cta-tag{font-size:12px;line-height:1.4;text-align:center;margin:9px 0 0;color:#2d5016;font-weight:600}
+</style>
 </head>
 <body>
 
@@ -684,34 +727,25 @@ footer{color:var(--gray)!important;background:transparent!important}
 </div>
 
 <!-- HERO -->
-<header class="hero" id="hero">
-  <div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
-  <div class="stars-bg" aria-hidden="true"></div>
+<header class="hero hero2" id="hero">
   <div class="wrap">
     <div class="hero-top">
       <img class="logo" src="https://us.hawknesthammocks.ca/preview/bfcm-assets-style/logo-navy.webp" alt="Hawk Nest Hammocks" width="70" height="34">
       <a class="rating" href="#reviews"><b>★★★★★</b> 4.8 · 585 reviews</a>
       
     </div>
-    <div class="hero-grid">
-      <div>
-        <span class="kicker mono"><span class="dot"></span><span id="kicker">Canada · In stock · Order by Dec 7</span></span>
-        <h1 class="h1 display" aria-label="In stock for Christmas. C$199 with 8 free products, $473.84 value.">
+    <div class="htext">
+      <span class="kicker mono"><span class="dot"></span><span id="kicker">Canada · In stock · Order by Dec 7</span></span>
+      <h1 class="h1 display" aria-label="In stock for Christmas. C$199 with 8 free products, $473.84 value.">
           <span class="line">In stock for Christmas.</span>
           <span class="line"><span class="grad">$199 + 8 free.</span></span>
         </h1>
-        <p class="sub"><b>C$199</b> <s>$473.84</s> &nbsp;·&nbsp; <b>8 FREE</b> · $473 value. In stock in Canada. Order by December 7 so it arrives before Christmas. Limited stock.</p>
-      </div>
-      <div>
-        <div class="stage-hero">
-          <div class="giant display" aria-hidden="true">IN STOCK</div>
-          <div class="hero-ham"><img src="https://cdn.shopify.com/s/files/1/0815/8498/0265/files/Main_Product_Image_3.png?v=1772739749" alt="Hawk Nest All-Season Hammock Tent V.3 complete kit" width="1400" height="424" fetchpriority="high"></div>
-          <div class="floor"></div>
-          <div class="chips"><span class="chip c1"><i></i>Bug net built in</span>
-          <span class="chip c2"><i></i>Rain fly included</span>
-          <span class="chip c3"><i></i>Poles &amp; straps included</span></div>
-        </div>
-        <div class="price-card">
+      <figure class="hphoto"><span class="hback" aria-hidden="true">Canada</span><img src="../first-run-assets/hero-studio-960.webp" srcset="../first-run-assets/hero-studio-480.webp 480w, ../first-run-assets/hero-studio-720.webp 720w, ../first-run-assets/hero-studio-960.webp 960w, ../first-run-assets/hero-studio-1280.webp 1280w, ../first-run-assets/hero-studio-1600.webp 1600w" sizes="(min-width: 900px) 560px, 100vw" width="1600" height="1000" alt="A woman lying inside the Hawk Nest V.3 hammock tent, smiling out of the open door" fetchpriority="high" decoding="async"></figure>
+      <div class="hero-buy"><div class="hb-price"><b>C$199</b><s>$473.84</s></div><div class="hb-line">8 FREE products · $473 value · in stock in Canada</div><a class="cta" href="#" data-checkout>Order now for Christmas →</a><p class="cta-tag">Order by Dec 7 so it arrives before Christmas · free Canadian shipping</p></div>
+      <p class="sub">In stock in Canada. Order by December 7 so it arrives before Christmas. Limited stock.</p>
+    </div>
+    <div class="hero-more">
+      <div class="price-card">
           <div class="price-row">
             <div class="now">$199<sup>CAD</sup></div>
             <div><div class="was">$473.84</div><div class="value">total value</div></div>
@@ -732,8 +766,6 @@ footer{color:var(--gray)!important;background:transparent!important}
           </div>
           <p class="urg">ORDER BY DEC 7 FOR CHRISTMAS</p>
           <p class="viewers" id="viewers" hidden aria-hidden="true"></p><!-- people-viewing chip stays hidden: no real data source -->
-        </div>
-      </div>
     </div>
   </div>
 </header>
