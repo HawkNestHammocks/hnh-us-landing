@@ -921,7 +921,7 @@ blockquote,.hq,.quote{font-family:var(--fd);font-style:italic}
 
 <footer>© 2026 Hawk Nest Hammocks Inc. · support@hawknesthammocks.ca<br>Pre-order: the First Run of 2027 ships Feb 1. Free standard U.S. shipping.</footer>
 
-<div class="sticky" id="sticky"><div class="p"><b>$179.99</b><small>6 FREE · $429 value<span class="xmas"> · 🎄 free card</span></small></div><a class="cta" href="#" data-checkout>Claim →</a></div>
+<div class="sticky" id="sticky"><div class="p"><b>$179.99</b><small>6 FREE · $429 value<span class="xmas"> · 🎄 free card</span></small></div><a class="cta" href="#" data-checkout>Claim →</a><button type="button" class="hnh-crisp-btn" id="hnhCrispBtn" aria-label="Chat with us" title="Chat with us"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path fill="#fff" d="M4.5 4.8h15c.9 0 1.6.7 1.6 1.6v9.2c0 .9-.7 1.6-1.6 1.6H13l-3.7 3.2c-.5.4-1.3.1-1.3-.5v-2.7H4.5c-.9 0-1.6-.7-1.6-1.6V6.4c0-.9.7-1.6 1.6-1.6z"/></svg><span class="hnh-crisp-badge" hidden></span></button></div><button type="button" class="hnh-crisp-btn hnh-crisp-fab" id="hnhCrispFab" aria-label="Chat with us" title="Chat with us"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path fill="#fff" d="M4.5 4.8h15c.9 0 1.6.7 1.6 1.6v9.2c0 .9-.7 1.6-1.6 1.6H13l-3.7 3.2c-.5.4-1.3.1-1.3-.5v-2.7H4.5c-.9 0-1.6-.7-1.6-1.6V6.4c0-.9.7-1.6 1.6-1.6z"/></svg><span class="hnh-crisp-badge" hidden></span></button>
 
 <script>
 (()=>{
@@ -1122,5 +1122,143 @@ document.querySelectorAll('.stack-list .item[aria-controls]').forEach(function(i
 });
 </script>
 
+
+<!-- HNH Crisp live chat: same website ID and in-bar treatment as the late-November sale landing pages. -->
+<style id="hnh-crisp-css">
+/* Keep the sticky CTA readable once the 48px chat button sits in the bar */
+#sticky:has(#hnhCrispBtn){align-items:center}
+@media (max-width:899px){
+  #sticky:has(#hnhCrispBtn) .p{max-width:34%;flex:0 1 auto;min-width:0}
+  #sticky:has(#hnhCrispBtn) .cta{font-size:clamp(13px,3.8vw,16px);padding:0 8px}
+}
+/* In-bar + FAB chat button, styled to match this site's Crisp theme (orange) */
+#hnhCrispBtn.hnh-crisp-btn,
+#hnhCrispFab.hnh-crisp-btn{
+  position:relative;
+  flex:0 0 48px;
+  box-sizing:border-box;
+  width:48px;
+  height:48px;
+  min-width:48px;
+  min-height:44px;
+  margin:0;
+  padding:0;
+  border:0;
+  border-radius:50%;
+  background:#ec6800;
+  color:#fff;
+  box-shadow:0 4px 14px rgba(236,104,0,.45);
+  cursor:pointer;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  -webkit-tap-highlight-color:transparent;
+  z-index:2;
+}
+#hnhCrispBtn.hnh-crisp-btn:focus-visible,
+#hnhCrispFab.hnh-crisp-btn:focus-visible{outline:2px solid #fff;outline-offset:2px}
+#hnhCrispBtn.hnh-crisp-btn svg,
+#hnhCrispFab.hnh-crisp-btn svg{display:block;pointer-events:none}
+.hnh-crisp-btn .hnh-crisp-badge{
+  position:absolute;top:-4px;right:-4px;
+  min-width:18px;height:18px;padding:0 5px;
+  border-radius:9px;background:#e5424b;color:#fff;
+  font:700 11px/18px system-ui,-apple-system,sans-serif;
+  text-align:center;
+  box-shadow:0 0 0 2px rgba(10,15,36,.82);
+  pointer-events:none;
+}
+.hnh-crisp-btn .hnh-crisp-badge[hidden]{display:none !important}
+/* FAB only when the sticky buy bar is hidden, so chat stays available at the top
+   of the page without covering the in-bar Claim/Order button. */
+#hnhCrispFab.hnh-crisp-fab{
+  position:fixed;
+  z-index:55;
+  right:max(12px, env(safe-area-inset-right, 0px));
+  bottom:calc(16px + env(safe-area-inset-bottom, 0px));
+  flex:none;
+}
+body:has(#sticky.on) #hnhCrispFab{display:none !important}
+/* Hide the native minimized launcher only — never the open chat window */
+#crisp-chatbox [aria-label="Open chat"][data-maximized="false"],
+#crisp-chatbox [data-pop="minimized:open"]{
+  display:none !important;
+  pointer-events:none !important;
+  opacity:0 !important;
+  visibility:hidden !important;
+}
+</style>
+<script id="hnh-crisp-js">
+window.$crisp=window.$crisp||[];
+window.CRISP_WEBSITE_ID="7c6aa760-45f6-4f71-890b-7d5dde112fb6";
+(function(){
+  if(document.getElementById("hnh-crisp-ljs"))return;
+  var s=document.createElement("script");
+  s.id="hnh-crisp-ljs";
+  s.src="https://client.crisp.chat/l.js";
+  s.async=1;
+  document.getElementsByTagName("head")[0].appendChild(s);
+})();
+(function(){
+  var open=false;
+  var wantOpen=false;
+  var unread=0;
+  var lastOpen=0;
+  function hideLauncher(){
+    if(open || wantOpen) return;
+    try{ window.$crisp.push(["do","chat:hide"]); }catch(e){}
+  }
+  function showOpen(){
+    try{
+      window.$crisp.push(["do","chat:show"]);
+      window.$crisp.push(["do","chat:open"]);
+    }catch(e){}
+  }
+  function openChat(){
+    var now=Date.now();
+    if(now-lastOpen<400) return;
+    lastOpen=now;
+    wantOpen=true;
+    showOpen();
+  }
+  function badge(){
+    document.querySelectorAll(".hnh-crisp-badge").forEach(function(el){
+      if(!unread || open){ el.hidden=true; el.textContent=""; return; }
+      el.hidden=false;
+      el.textContent=unread>9?"9+":String(unread);
+    });
+  }
+  /* Do not overwrite window.$crisp after l.js has replaced the queue. */
+  window.$crisp.push(["on","session:loaded", function(){
+    if(wantOpen) showOpen();
+    else hideLauncher();
+  }]);
+  window.$crisp.push(["on","chat:opened", function(){ open=true; wantOpen=false; unread=0; badge(); }]);
+  window.$crisp.push(["on","chat:closed", function(){ open=false; wantOpen=false; hideLauncher(); badge(); }]);
+  window.$crisp.push(["on","message:received", function(){ if(!open){ unread+=1; badge(); } }]);
+  /* Never hide or close the chat on resize/visualViewport (mobile keyboard). */
+  function bind(btn){
+    if(!btn) return;
+    /* Do not preventDefault on touchstart/pointerdown: that stops the
+       synthetic click on mobile, so the chat never opened on phones. */
+    btn.addEventListener("click", function(e){
+      e.preventDefault();
+      e.stopPropagation();
+      openChat();
+    });
+    btn.addEventListener("pointerup", function(e){
+      e.stopPropagation();
+      if(e.pointerType==="mouse") return;
+      openChat();
+    });
+    btn.addEventListener("touchend", function(e){
+      e.stopPropagation();
+      openChat();
+    }, {passive:true});
+  }
+  bind(document.getElementById("hnhCrispBtn"));
+  bind(document.getElementById("hnhCrispFab"));
+})();
+</script>
 </body>
 </html>
