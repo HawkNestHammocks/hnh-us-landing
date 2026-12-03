@@ -2,6 +2,9 @@
 <html lang="en" data-xmas="on">
 <head>
 <meta charset="utf-8">
+<!-- ChatGPT (OpenAI) Ads Pixel -->
+<script>!function(w,d,s,u){if(w.oaiq)return;var q=function(){q.q.push(arguments)};q.q=[];w.oaiq=q;var j=d.createElement(s);j.async=1;j.src=u;var f=d.getElementsByTagName(s)[0];f.parentNode.insertBefore(j,f);}(window,document,"script","https://bzrcdn.openai.com/sdk/oaiq.min.js");oaiq("init",{pixelId:"SNYFRv3qUaVDPcE8GB32PX",debug:true});</script>
+<!-- End ChatGPT Ads Pixel -->
 <script>/* CHRISTMAS TOGGLE: set data-xmas="off" on <html> (or pass ?xmas=off) to remove every card/Christmas element. Auto-off after XMAS_END. */
 (function(){var d=document.documentElement,q=new URLSearchParams(location.search).get("xmas");var END=Date.parse("2026-12-10T23:59:59-08:00");if(q==="off"||q==="on")d.dataset.xmas=q;else if(Date.now()>END)d.dataset.xmas="off";})();</script>
 <!-- Meta Pixel Code -->
@@ -22,6 +25,9 @@ fbq('track', 'ViewContent', {content_name:'Hawk Nest V.3 First Run of 2027 (max7
 src="https://www.facebook.com/tr?id=654633620066866&ev=PageView&noscript=1"
 /></noscript>
 <!-- End Meta Pixel Code -->
+<script>/* ChatGPT Ads events: page + product view on load (docs: developers.openai.com/ads/supported-events) */
+try{oaiq("measure","page_viewed",{type:"contents",contents:[{id:"first-run-2027-d1",name:"Hawk Nest V.3 First Run of 2027",content_type:"page"}]});oaiq("measure","contents_viewed",{type:"contents",amount:17999,currency:"USD",contents:[{id:"53200326557993",name:"Hawk Nest V.3 First Run of 2027 (max7)",content_type:"product",quantity:1,amount:17999,currency:"USD"}]});}catch(e){}
+</script>
 
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Hawk Nest V.3 + 7 Free Products | First Run of 2027 Pre-Order, $179.99</title>
@@ -943,7 +949,7 @@ function cartURL(n){
   const card=giftCard&&XMAS(); let items=VARIANTS.map(v=>v+':'+n); if(card) items.push(CARD+':1');
   let u='https://hawknesthammocks.ca/cart/'+items.join(',')+'?country=US&'+encodeURIComponent('attributes[offer_variant]')+'='+OFFER;
   if(card) u+='&'+encodeURIComponent('attributes[Christmas card]')+'=Yes';
-  try{const inc=new URLSearchParams(location.search);['utm_source','utm_medium','utm_campaign','utm_content','utm_term','fbclid','gclid','ttclid','ref'].forEach(k=>{const v=inc.get(k);if(v)u+='&'+k+'='+encodeURIComponent(v)})}catch(e){}
+  try{const inc=new URLSearchParams(location.search);['utm_source','utm_medium','utm_campaign','utm_content','utm_term','fbclid','gclid','ttclid','oppref','ref'].forEach(k=>{const v=inc.get(k);if(v)u+='&'+k+'='+encodeURIComponent(v)})}catch(e){}
   return u;
 }
 function qrender(){
@@ -959,7 +965,7 @@ document.querySelectorAll('.gift-card-opt').forEach(b=>{b.checked=giftCard;b.add
 try{if(XMAS())fetch('https://hawknesthammocks.ca/variants/'+CARD+'.js',{credentials:'omit'}).then(r=>r.ok?r.json():null).then(v=>{if(v&&v.available===false){document.documentElement.dataset.xmas='off';qrender();}}).catch(()=>{});}catch(e){}
 document.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>{q=Math.min(MAXQ,Math.max(1,q+ +b.dataset.q));qrender()});
 qrender();
-document.querySelectorAll('[data-checkout]').forEach(a=>a.addEventListener('click',()=>{try{if(typeof fbq==='function')fbq('track','AddToCart',{value:UNIT*q,currency:'USD',content_name:'Hawk Nest V.3 First Run of 2027 (max7)',content_type:'product',content_ids:['53200326557993']});}catch(e){}try{if(typeof fbq==='function')fbq('track','InitiateCheckout',{value:UNIT*q,currency:'USD',num_items:q,content_name:'Hawk Nest V.3 First Run of 2027 (max7)',content_type:'product'});}catch(e){}}));
+document.querySelectorAll('[data-checkout]').forEach(a=>a.addEventListener('click',()=>{try{if(typeof fbq==='function')fbq('track','AddToCart',{value:UNIT*q,currency:'USD',content_name:'Hawk Nest V.3 First Run of 2027 (max7)',content_type:'product',content_ids:['53200326557993']});}catch(e){}try{if(typeof fbq==='function')fbq('track','InitiateCheckout',{value:UNIT*q,currency:'USD',num_items:q,content_name:'Hawk Nest V.3 First Run of 2027 (max7)',content_type:'product'});}catch(e){}try{if(typeof oaiq==='function'){const cents=Math.round(UNIT*100),it=[{id:'53200326557993',name:'Hawk Nest V.3 First Run of 2027 (max7)',content_type:'product',quantity:q,amount:cents,currency:'USD'}],d={type:'contents',amount:cents*q,currency:'USD',contents:it};oaiq('measure','items_added',d);oaiq('measure','checkout_started',d);}}catch(e){}}));
 
 /* no countdown on the 2027 pre-order page */
 const qs=new URLSearchParams(location.search);
