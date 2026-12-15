@@ -155,16 +155,11 @@ a{color:inherit}
 .stage-hero{height:auto!important;margin:16px 0 0!important;padding-bottom:44px}
 .hero-photo img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:14px;box-shadow:var(--shadow)}
 .floor{display:none!important}
-.hero-gc{top:auto!important;bottom:56px!important;right:12px!important;width:78px!important}
 .chips{top:auto!important;bottom:0!important;left:0!important;right:0!important}
 .chip{background:var(--card)!important;color:var(--text)!important;border:1px solid var(--line)}
 .sticky{background:var(--card)!important;border:1px solid var(--line)!important;box-shadow:0 -6px 24px -10px rgba(0,0,0,.25)!important;color:var(--text)!important;backdrop-filter:none!important}
 .sticky *{color:var(--text)}
 .sticky .cta, .sticky .cta *{color:#fff!important}
-.gbox{background:var(--card)!important;border:1px solid var(--line)!important;box-shadow:var(--shadow)!important;color:var(--text)!important}
-.gbox .gtl>div,.gtl>*{background:var(--bg2)!important;color:var(--text)!important}
-.card-row{background:var(--card)!important;border:2px solid var(--green)!important}
-.card-row .free{color:var(--green)!important}
 .preorder{background:var(--bg2)!important;border:1px solid var(--line)!important}
 
 .h1{font-size:clamp(40px,11vw,96px)!important;line-height:1.02!important}
@@ -233,11 +228,9 @@ const UQ_JS='https://hawknesthammocks.ca/products/thermonest%E2%84%A2-cold-weath
 const inc=new URLSearchParams(location.search);
 let q=parseInt(inc.get('q'),10); if(!(q>=1)) q=1; q=Math.min(MAXQ,q);
 function pass(){let s='';['utm_source','utm_medium','utm_campaign','utm_content','utm_term','fbclid','gclid','ttclid','ref'].forEach(k=>{const v=inc.get(k);if(v)s+='&'+k+'='+encodeURIComponent(v)});return s}
-/* "No thanks" / "Yes, add it" go to First Run checkout. Include the free Christmas card when giftcard=1 (through Dec 10). */
-const GC=inc.get('giftcard')==='1', CARD=67854680129833;
-const cardItem=GC?','+CARD+':1':'', cardAttr=GC?'&'+encodeURIComponent('attributes[Christmas card]')+'=Yes':'';
-const noURL='https://hawknesthammocks.ca/cart/'+VARIANTS.map(v=>v+':'+q).join(',')+cardItem+'?country=US&'+encodeURIComponent('attributes[offer_variant]')+'='+OV+cardAttr+pass();
-const yesURL='https://hawknesthammocks.ca/cart/'+VARIANTS.map(v=>v+':'+q).join(',')+','+UQ_VAR+':1'+cardItem+'?country=US&'+encodeURIComponent('attributes[offer_variant]')+'='+OV+cardAttr+pass();
+/* "No thanks" / "Yes, add it" go to First Run checkout. */
+const noURL='https://hawknesthammocks.ca/cart/'+VARIANTS.map(v=>v+':'+q).join(',')+'?country=US&'+encodeURIComponent('attributes[offer_variant]')+'='+OV+pass();
+const yesURL='https://hawknesthammocks.ca/cart/'+VARIANTS.map(v=>v+':'+q).join(',')+','+UQ_VAR+':1'+'?country=US&'+encodeURIComponent('attributes[offer_variant]')+'='+OV+pass();
 const $=s=>document.querySelectorAll(s), money=n=>'$'+n.toFixed(2);
 function render(now,was){
   const bundle=UNIT*q, save=Math.round(was-now);
