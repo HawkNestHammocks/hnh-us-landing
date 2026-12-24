@@ -7,11 +7,11 @@
  "release": 1500,
  "perDay": 3.6,
  "shipDate": "December 1",
- "updated": "2026-12-24T01:37:59Z",
+ "updated": "2026-12-24T23:37:51Z",
  "closedAt": "2026-10-27T13:10:00-07:00",
  "next": {
   "label": "Jan 15 batch (PO 9A, 1,200)",
-  "sold": 260,
+  "sold": 262,
   "last24": 2,
   "release": 1200,
   "shipDate": "2027-01-15"
